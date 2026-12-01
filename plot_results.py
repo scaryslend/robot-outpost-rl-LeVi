@@ -10,7 +10,6 @@ if __name__ == "__main__":
     steps = np.arange(10000, 100001, 10000)
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
 
-    # 1. Эталон из baseline.csv (группируем по steps)
     base_path = Path("benchmark.csv")
     if base_path.exists():
         by_step = defaultdict(list)
@@ -28,7 +27,6 @@ if __name__ == "__main__":
         ax.fill_between(b_steps, b_mean - b_std, b_mean + b_std, alpha=0.2,
                         label="±1 standard deviation (Baseline)", color="#3453a0")
 
-    # 2. Твой Rainbow по сидам 1, 2, 3
     rb_seeds = (1, 2, 3)
     rb_files = [Path("runs") / f"rainbow_s{s}" / "training.csv" for s in rb_seeds]
     if any(not f.exists() for f in rb_files):

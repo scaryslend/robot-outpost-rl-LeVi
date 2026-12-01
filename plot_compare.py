@@ -6,7 +6,6 @@ if __name__ == "__main__":
     steps = np.arange(10000, 100001, 10000)
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
 
-    # 1. Бейзлайн (если есть папки runs/s7..s11)
     base_files = [Path("runs") / f"s{s}" / "training.csv" for s in (7, 8, 9, 10, 11)]
     if all(f.exists() for f in base_files):
         base_vals = np.stack([np.loadtxt(f, delimiter=",", skiprows=1, ndmin=2)[:, 1] for f in base_files])
@@ -14,7 +13,6 @@ if __name__ == "__main__":
         ax.plot(steps, b_mean, label="Baseline · Nature CNN (5 seeds)", color="#3453a0")
         ax.fill_between(steps, b_mean - b_std, b_mean + b_std, alpha=0.2, color="#3453a0")
 
-    # 2. Твой Rainbow (подхватит все папки runs/rainbow_s*)
     rb_files = sorted(Path("runs").glob("rainbow_s*/training.csv"))
     rb_runs = [np.loadtxt(f, delimiter=",", skiprows=1, ndmin=2)[:, 1] for f in rb_files if len(np.loadtxt(f, delimiter=",", skiprows=1, ndmin=2)) == 10]
     if rb_runs:
